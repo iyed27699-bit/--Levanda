@@ -32,7 +32,13 @@ jobs:
       - name: Wrap with Capacitor Android
         run: |
           npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Levanda" "com.iyed.levanda" --web-dir=dist || true
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.iyed.levanda",
+            "appName": "Levanda",
+            "webDir": "dist"
+          }
+          EOF
           npx cap add android
           npx cap sync android
 
